@@ -7,20 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <script>
 /* ===== শুধু এই তালিকাটা বদলাবেন =====
-   date: "বছর-মাস-দিন", time: ২৪ ঘণ্টার হিসাবে (বাংলাদেশ সময়), center না থাকলে বাদ দিন।
-   নিচের তিনটা উদাহরণ, নিজের পরীক্ষা বসান। */
+   date: "বছর-মাস-দিন", time: ২৪ ঘণ্টার হিসাবে (বাংলাদেশ সময়)। সময় জানা না থাকলে time: "" রাখুন। */
 const EXAMS = [
-  // জগন্নাথ বিশ্ববিদ্যালয়
-  { uni: "জগন্নাথ বিশ্ববিদ্যালয়", unit: "B", date: "2027-01-15", time: "10:00", center: "ঢাকা" },
-  { uni: "জগন্নাথ বিশ্ববিদ্যালয়", unit: "D", date: "2027-01-23", time: "10:00", center: "ঢাকা" },
-
-  // রাজশাহী বিশ্ববিদ্যালয়
-  { uni: "রাজশাহী বিশ্ববিদ্যালয়", unit: "A", date: "2027-02-20", time: "", center: "রাজশাহী" },
-
-  // জাহাঙ্গীরনগর বিশ্ববিদ্যালয়
-  { uni: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", unit: "E", date: "2027-01-11", time: "", center: "সাভার" },
-  { uni: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", unit: "B", date: "2027-01-14", time: "", center: "সাভার" },
-  { uni: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", unit: "C (Male)", date: "2027-01-18", time: "", center: "সাভার" },
+  { uni: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", unit: "E", date: "2027-01-11", time: "" },
+  { uni: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", unit: "B", date: "2027-01-14", time: "" },
+  { uni: "জগন্নাথ বিশ্ববিদ্যালয়", unit: "B", date: "2027-01-15", time: "10:00" },
+  { uni: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", unit: "C (Male)", date: "2027-01-18", time: "" },
+  { uni: "জগন্নাথ বিশ্ববিদ্যালয়", unit: "D", date: "2027-01-23", time: "10:00" },
+  { uni: "রাজশাহী বিশ্ববিদ্যালয়", unit: "A", date: "2027-02-20", time: "" },
 ];
 </script>
 <style>
@@ -55,9 +49,11 @@ h3{font-size:1.2rem}
 <script>
 const $=s=>document.querySelector(s);
 const bn=n=>n.toLocaleString('bn-BD',{useGrouping:false});
-const at=e=>new Date(`${e.date}T${e.time}:00+06:00`);
+const at=e=>new Date(`${e.date}T${e.time||'00:00'}:00+06:00`);
+const end=e=>e.time?at(e):new Date(`${e.date}T23:59:59+06:00`);
 const date=(d,o)=>new Date(d+'T12:00:00+06:00').toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',...o});
 function clockTime(t){
+  if(!t)return 'সময় জানা যায়নি';
   const [h,m]=t.split(':').map(Number);
   const p=h<4?'রাত':h<6?'ভোর':h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত';
   return `${p} ${bn(h%12||12)}:${m<10?bn(0):''}${bn(m)}`;
@@ -78,12 +74,12 @@ ${same.map(e=>`<div class="card"><p class="time">${clockTime(e.time)}</p><h3>${e
   }).join('');
 }
 function draw(){
-  const now=Date.now(),up=all.filter(e=>at(e)>now),done=all.filter(e=>at(e)<=now),n=up[0];
+  const now=Date.now(),up=all.filter(e=>end(e)>now),done=all.filter(e=>end(e)<=now),n=up[0];
   if(n){
-    const t=Math.floor((at(n)-now)/1000);
+    const t=Math.max(0,Math.floor((at(n)-now)/1000));
     const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
     $('#hero').innerHTML=`<p>পরের পরীক্ষা</p><h1>${n.uni}, ${n.unit} ইউনিট</h1><p>${date(n.date,{weekday:'long',day:'numeric',month:'long'})}, ${clockTime(n.time)}</p>
-<div class="clock">${v.map((x,i)=>`<div><span class="num">${bn(x)}</span>${['দিন','ঘণ্টা','মিনিট','সেকেন্ড'][i]}</div>`).join('')}</div>`;
+${t?`<div class="clock">${v.map((x,i)=>`<div><span class="num">${bn(x)}</span>${['দিন','ঘণ্টা','মিনিট','সেকেন্ড'][i]}</div>`).join('')}</div>${n.time?'':'<p>সময় জানা নেই, তাই পরীক্ষার দিন শুরু হওয়া পর্যন্ত গোনা হচ্ছে</p>'}`:'<h1>আজ পরীক্ষা</h1>'}`;
   }else $('#hero').innerHTML='<h1>সামনে আর কোনো পরীক্ষা নেই</h1>';
   $('#list').innerHTML=(up.length?`<h2>সামনের পরীক্ষা (${bn(up.length)}টি)</h2>${rows(up)}`:'')+(done.length?`<h2>শেষ হওয়া (${bn(done.length)}টি)</h2>${rows(done,true)}`:'');
 }
