@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অ্যাডমিশন টাইমলাইন</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<script>
+/* ===== শুধু এই তালিকাটা বদলাবেন =====
+   date: "বছর-মাস-দিন", time: ২৪ ঘণ্টার হিসাবে (বাংলাদেশ সময়), center না থাকলে বাদ দিন।
+   নিচের তিনটা উদাহরণ, নিজের পরীক্ষা বসান। */
+const EXAMS = [
+  { uni: "উদাহরণ ভার্সিটি ক", unit: "A", date: "2027-01-08", time: "10:00", center: "ঢাকা" },
+  { uni: "উদাহরণ ভার্সিটি খ", unit: "B", date: "2027-01-15", time: "11:00" },
+  { uni: "উদাহরণ ভার্সিটি গ", unit: "C", date: "2027-01-15", time: "15:00" },
+];
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fb;--card:#fff;--ink:#14203f;--mute:#56617d;--line:#dbe1ef;--pen:#2747d9;--on:#fff;--red:#b3213f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1526;--card:#19223a;--ink:#eef1fb;--mute:#a8b2ce;--line:#2c3757;--pen:#93a8ff;--on:#0f1526;--red:#ff8aa0}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",sans-serif;padding:32px 16px}
+main{max-width:600px;margin:auto}
+h1,h2,h3,.num,.day b{font-family:"Anek Bangla",sans-serif;line-height:1.3}
+#hero{background:var(--pen);color:var(--on);border-radius:16px;padding:20px;text-align:center}
+#hero h1{font-size:1.6rem}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;font-size:.9rem}
+.num{display:block;font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums}
+h2{font-size:1.2rem;margin:36px 0 14px}
+.row{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.day{text-align:center}
+.day b{display:block;font-size:2.2rem;font-weight:800;color:var(--pen)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+h3{font-size:1.2rem}
+.time{font-weight:600}
+.mute{color:var(--mute);font-size:.95rem}
+.left{font-weight:600;color:var(--pen);margin-bottom:8px}
+.warn{color:var(--red);font-weight:600}
+.past{opacity:.55}
+</style>
+</head>
+<body>
+<main>
+<header id="hero"></header>
+<div id="list"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const bn=n=>n.toLocaleString('bn-BD',{useGrouping:false});
+const at=e=>new Date(`${e.date}T${e.time}:00+06:00`);
+const date=(d,o)=>new Date(d+'T12:00:00+06:00').toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',...o});
+function clockTime(t){
+  const [h,m]=t.split(':').map(Number);
+  const p=h<4?'রাত':h<6?'ভোর':h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত';
+  return `${p} ${bn(h%12||12)}:${m<10?bn(0):''}${bn(m)}`;
+}
+const all=[...EXAMS].sort((a,b)=>at(a)-at(b));
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
+function away(d){
+  const n=Math.round((new Date(d)-new Date(today()))/864e5);
+  return n===0?'আজ':n===1?'আগামীকাল':`আর ${bn(n)} দিন`;
+}
+function rows(exams,past){
+  return [...new Set(exams.map(e=>e.date))].map(d=>{
+    const same=exams.filter(e=>e.date===d);
+    return `<section class="row${past?' past':''}">
+<div class="day"><b>${date(d,{day:'numeric'})}</b><div>${date(d,{month:'long'})}</div><div class="mute">${date(d,{weekday:'long'})}</div></div>
+<div>${past?'':`<p class="left">${away(d)}${all.filter(e=>e.date===d).length>1?` <span class="warn">· এই দিনে ${bn(all.filter(e=>e.date===d).length)}টি পরীক্ষা</span>`:''}</p>`}
+${same.map(e=>`<div class="card"><p class="time">${clockTime(e.time)}</p><h3>${e.uni}</h3><p class="mute">${e.unit} ইউনিট${e.center?', সেন্টার: '+e.center:''}</p></div>`).join('')}</div></section>`;
+  }).join('');
+}
+function draw(){
+  const now=Date.now(),up=all.filter(e=>at(e)>now),done=all.filter(e=>at(e)<=now),n=up[0];
+  if(n){
+    const t=Math.floor((at(n)-now)/1000);
+    const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
+    $('#hero').innerHTML=`<p>পরের পরীক্ষা</p><h1>${n.uni}, ${n.unit} ইউনিট</h1><p>${date(n.date,{weekday:'long',day:'numeric',month:'long'})}, ${clockTime(n.time)}</p>
+<div class="clock">${v.map((x,i)=>`<div><span class="num">${bn(x)}</span>${['দিন','ঘণ্টা','মিনিট','সেকেন্ড'][i]}</div>`).join('')}</div>`;
+  }else $('#hero').innerHTML='<h1>সামনে আর কোনো পরীক্ষা নেই</h1>';
+  $('#list').innerHTML=(up.length?`<h2>সামনের পরীক্ষা (${bn(up.length)}টি)</h2>${rows(up)}`:'')+(done.length?`<h2>শেষ হওয়া (${bn(done.length)}টি)</h2>${rows(done,true)}`:'');
+}
+draw();
+setInterval(draw,1000);
+</script>
+</body>
+</html>
