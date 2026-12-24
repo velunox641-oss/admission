@@ -10,7 +10,7 @@ const UNIS = {
 const DU = "https://admission.eis.du.ac.bd";
 const EXAMS = [
   { uni: "du",  unit: "A", date: "2026-12-12", time: "11:00", result: { by: "2027-01-09", url: DU } },
-  { uni: "du",  unit: "B", date: "2026-12-12", time: "11:00", result: { by: "2027-01-19", url: DU } },
+  { uni: "du",  unit: "B", date: "2026-12-19", time: "11:00", result: { by: "2027-01-19", url: DU } },
   { uni: "ju",  unit: "E", date: "2027-01-11", time: "" },
   { uni: "ju",  unit: "B", date: "2027-01-14", time: "" },
   { uni: "jnu", unit: "B", date: "2027-01-15", time: "10:00" },
