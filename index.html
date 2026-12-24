@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet" crossorigin>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1526);--card:light-dark(#fff,#19223a);--ink:light-dark(#14203f,#eef1fb);--mute:light-dark(#56617d,#a8b2ce);--line:light-dark(#dbe1ef,#2c3757);--pen:light-dark(#2747d9,#93a8ff);--on:light-dark(#fff,#0f1526);--red:light-dark(#b3213f,#ff8aa0)}
 :root[data-theme=light]{color-scheme:light}
@@ -34,19 +34,24 @@ h3{font-size:1.15rem;margin-bottom:6px}
 .left{font-weight:600;color:var(--pen);margin-bottom:8px}
 .warn{color:var(--red);font-weight:600;display:block}
 .past{opacity:.55}
+#prog{margin-top:18px}
+progress{width:100%;height:8px;accent-color:var(--pen)}
+.gap{text-align:center;font-size:.9rem;padding:6px;color:var(--mute);border-top:1px dashed var(--line)}
+.gap.warn{color:var(--red)}
 </style>
 </head>
 <body>
 <main>
 <nav><button id="lang"></button><button id="theme"></button></nav>
 <header id="hero"></header>
+<div id="prog"></div>
 <div id="list"></div>
 </main>
 <script src="exams.js"></script>
 <script>
 const T={
-bn:{loc:'bn-BD',other:'English',title:'অ্যাডমিশন টাইমলাইন',next:'পরের পরীক্ষা',none:'সামনে আর কোনো পরীক্ষা নেই',today:'আজ পরীক্ষা',u:['দিন','ঘণ্টা','মিনিট','সেকেন্ড'],unknown:'সময় জানা যায়নি',note:'সময় জানা নেই, তাই পরীক্ষার দিন শুরু হওয়া পর্যন্ত গোনা হচ্ছে',up:'সামনের পরীক্ষা',done:'শেষ হওয়া',unit:'ইউনিট',now:'আজ',tom:'আগামীকাল',in:n=>`আর ${n} দিন`,same:'একই দিনে একাধিক পরীক্ষা',row:'আগের দিনও পরীক্ষা আছে',cal:'ক্যালেন্ডারে যোগ করুন',theme:{auto:'থিম: অটো',light:'থিম: লাইট',dark:'থিম: ডার্ক'}},
-en:{loc:'en-GB',other:'বাংলা',title:'Admission Timeline',next:'Next exam',none:'No more exams ahead',today:'Exam today',u:['days','hours','min','sec'],unknown:'Time not known',note:'Time not known, so this counts to the start of the exam day',up:'Upcoming exams',done:'Finished',unit:'Unit',now:'Today',tom:'Tomorrow',in:n=>`In ${n} days`,same:'More than one exam this day',row:'You also have an exam the day before',cal:'Add to calendar',theme:{auto:'Theme: auto',light:'Theme: light',dark:'Theme: dark'}}
+bn:{loc:'bn-BD',other:'English',title:'অ্যাডমিশন টাইমলাইন',next:'পরের পরীক্ষা',none:'সামনে আর কোনো পরীক্ষা নেই',today:'আজ পরীক্ষা',u:['দিন','ঘণ্টা','মিনিট','সেকেন্ড'],unknown:'সময় জানা যায়নি',note:'সময় জানা নেই, তাই পরীক্ষার দিন শুরু হওয়া পর্যন্ত গোনা হচ্ছে',up:'সামনের পরীক্ষা',done:'শেষ হওয়া',unit:'ইউনিট',now:'আজ',tom:'আগামীকাল',in:n=>`আর ${n} দিন`,same:'একই দিনে একাধিক পরীক্ষা',row:'পরপর দুই দিন পরীক্ষা',center:'সেন্টার',gap:n=>`মাঝে ${n} দিন পড়ার সময়`,prog:(d,t)=>`${t}টির মধ্যে ${d}টি শেষ`,theme:{auto:'থিম: অটো',light:'থিম: লাইট',dark:'থিম: ডার্ক'}},
+en:{loc:'en-GB',other:'বাংলা',title:'Admission Timeline',next:'Next exam',none:'No more exams ahead',today:'Exam today',u:['days','hours','min','sec'],unknown:'Time not known',note:'Time not known, so this counts to the start of the exam day',up:'Upcoming exams',done:'Finished',unit:'Unit',now:'Today',tom:'Tomorrow',in:n=>`In ${n} days`,same:'More than one exam this day',row:'Exams on back-to-back days',center:'Centre',gap:n=>`Study days in between: ${n}`,prog:(d,t)=>`${d} of ${t} finished`,theme:{auto:'Theme: auto',light:'Theme: light',dark:'Theme: dark'}}
 };
 const $=s=>document.querySelector(s);
 const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
@@ -58,19 +63,27 @@ const at=e=>new Date(`${e.date}T${e.time||'00:00'}:00+06:00`);
 const end=e=>e.time?at(e):new Date(`${e.date}T23:59:59+06:00`);
 const fmt=(d,o)=>d.toLocaleString(L().loc,{timeZone:'Asia/Dhaka',...o});
 const day=(e,o)=>fmt(new Date(e.date+'T12:00:00+06:00'),o);
-const time=e=>e.time?fmt(at(e),{hour:'numeric',minute:'2-digit',hour12:true,...(lang==='bn'&&{dayPeriod:'short'})}):L().unknown;
+const time=e=>{
+  if(!e.time)return L().unknown;
+  if(lang==='en')return fmt(at(e),{hour:'numeric',minute:'2-digit',hour12:true});
+  const [h,m]=e.time.split(':').map(Number);
+  const p=h<4?'রাত':h<6?'ভোর':h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত';
+  return `${p} ${num(h%12||12)}:${m<10?num(0):''}${num(m)}`;
+};
 const name=e=>UNIS[e.uni]?.[lang]||e.uni;
 const unit=e=>lang==='bn'?`${e.unit} ইউনিট`:`Unit ${e.unit}`;
 const all=[...EXAMS].sort((a,b)=>at(a)-at(b));
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
 const gap=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
 function rows(exams,past){
-  return [...new Set(exams.map(e=>e.date))].map(d=>{
+  return [...new Set(exams.map(e=>e.date))].map((d,i,ds)=>{
+    const free=i&&!past?gap(ds[i-1],d)-1:-1;
+    const between=free<0?'':`<p class="gap${free?'':' warn'}">${free?L().gap(num(free)):L().row}</p>`;
     const same=exams.filter(e=>e.date===d),f=same[0],n=gap(today(),d);
-    const warn=(same.length>1?`<span class="warn">${L().same}</span>`:'')+(all.some(o=>gap(o.date,d)===1)?`<span class="warn">${L().row}</span>`:'');
-    return `<section class="row${past?' past':''}"><div class="day"><b>${day(f,{day:'numeric'})}</b><div>${day(f,{month:'long'})}</div><div class="mute">${day(f,{weekday:'long'})}</div></div>
-<div>${past?'':`<p class="left">${n===0?L().now:n===1?L().tom:L().in(num(n))}${warn}</p>`}
-${same.map(e=>`<div class="card"><h3>${name(e)}</h3><p><b>${unit(e)}</b></p><p class="mute">${time(e)}</p>${past?'':`<button data-i="${all.indexOf(e)}">${L().cal}</button>`}</div>`).join('')}</div></section>`;
+    const warn=(same.length>1?`<span class="warn">${L().same}</span>`:'');
+    return between+`<section class="row${past?' past':''}"><div class="day"><b>${day(f,{day:'numeric'})}</b><div>${day(f,{month:'long'})}</div><div class="mute">${day(f,{weekday:'long'})}</div></div>
+<div>${past?'':`<p class="left${n<=3?' warn':''}">${n===0?L().now:n===1?L().tom:L().in(num(n))}${warn}</p>`}
+${same.map(e=>`<div class="card"><h3>${name(e)}</h3><p><b>${unit(e)}</b></p><p class="mute">${time(e)}</p>${e.center?`<p class="mute">${L().center}: ${e.center}</p>`:''}</div>`).join('')}</div></section>`;
   }).join('');
 }
 function draw(){
@@ -84,6 +97,7 @@ function draw(){
   const k=lang+today()+done.length;
   if(k===key)return;
   key=k;
+  $('#prog').innerHTML=`<p class="mute">${L().prog(num(done.length),num(all.length))}</p><progress max="${all.length||1}" value="${done.length}"></progress>`;
   $('#list').innerHTML=(up.length?`<h2>${L().up} (${num(up.length)})</h2>${rows(up)}`:'')+(done.length?`<h2>${L().done} (${num(done.length)})</h2>${rows(done,true)}`:'');
 }
 function prefs(){
@@ -93,18 +107,10 @@ function prefs(){
   $('#lang').textContent=L().other;
   $('#theme').textContent=L().theme[theme];
   key='';draw();
+  document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
 }
 $('#lang').onclick=()=>{lang=lang==='bn'?'en':'bn';set('lang',lang);prefs()};
 $('#theme').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];set('theme',theme);prefs()};
-$('#list').onclick=ev=>{
-  const e=all[ev.target.dataset.i];if(!e)return;
-  const stamp=d=>d.toISOString().replace(/[-:]|\.\d+/g,'');
-  const start=e.time?'DTSTART:'+stamp(at(e)):'DTSTART;VALUE=DATE:'+e.date.replace(/-/g,'');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//admission//timeline//EN','BEGIN:VEVENT',`UID:${e.uni}-${e.date}-${e.unit.replace(/\W/g,'')}@admission`,'DTSTAMP:'+stamp(new Date()),start,`SUMMARY:${name(e)} - ${unit(e)}`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Exam tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  a.download=`${e.uni}-${e.date}.ics`;a.click();
-};
 prefs();
 setInterval(draw,1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
