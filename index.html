@@ -55,12 +55,16 @@ progress{width:100%;height:8px;accent-color:var(--pen)}
 <details id="check" class="card"></details>
 <div id="prog"></div>
 <div id="list"></div>
+<footer style="margin-top:40px;text-align:center;font-size:.9rem;color:var(--mute)">
+<!-- ডামি লিংক: নিচের href আর নাম বদলে দিন -->
+Developed by <a href="https://rr-uchchash360.github.io/connect/" target="_blank" rel="noopener" style="color:var(--pen)">Your Name</a>
+</footer>
 </main>
 <script src="exams.js"></script>
 <script>
 const T={
-bn:{loc:'bn-BD',other:'English',title:'অ্যাডমিশন টাইমলাইন',next:'পরের পরীক্ষা',none:'সামনে আর কোনো পরীক্ষা নেই',today:'আজ পরীক্ষা',u:['দিন','ঘণ্টা','মিনিট','সেকেন্ড'],unknown:'সময় জানা যায়নি',note:'সময় জানা নেই, তাই পরীক্ষার দিন শুরু হওয়া পর্যন্ত গোনা হচ্ছে',up:'সামনের পরীক্ষা',done:'শেষ হওয়া',unit:'ইউনিট',now:'আজ',tom:'আগামীকাল',in:n=>`আর ${n} দিন`,same:'একই দিনে একাধিক পরীক্ষা',row:'পরপর দুই দিন পরীক্ষা',center:'সেন্টার',gap:n=>`মাঝে ${n} দিন পড়ার সময়`,prog:(d,t)=>`${t}টির মধ্যে ${d}টি শেষ`,img:'রুটিনের ছবি',res:'দেওয়া পরীক্ষা ও রেজাল্ট',sat:'পরীক্ষা হয়েছে',out:'রেজাল্ট প্রকাশিত',tba:'রেজাল্টের তারিখ জানা যায়নি',late:'সম্ভাব্য সময় পার, ওয়েবসাইট দেখুন',by:d=>`রেজাল্ট সম্ভবত ${d}-এর মধ্যে`,see:'রেজাল্টের ওয়েবসাইট',info:'মানবণ্টন',marks:'মোট নম্বর',q:'প্রশ্ন',min:'মিনিট',neg:'ভুল উত্তরে কাটা',na:'নিশ্চিত তথ্য পাইনি, বিজ্ঞপ্তি দেখুন',src:'সূত্র (অফিসিয়াল নয়, মিলিয়ে নিন)',check:'আগের রাতের চেকলিস্ট',items:['প্রবেশপত্র প্রিন্ট করা','রেজিস্ট্রেশন কার্ড','দুটি কালো বলপয়েন্ট কলম','প্রবেশপত্রের নির্দেশনা পড়া','সেন্টার, রুট আর বের হওয়ার সময় ঠিক করা','অ্যালার্ম দেওয়া, সময়মতো ঘুম'],theme:{auto:'থিম: অটো',light:'থিম: লাইট',dark:'থিম: ডার্ক'}},
-en:{loc:'en-GB',other:'বাংলা',title:'Admission Timeline',next:'Next exam',none:'No more exams ahead',today:'Exam today',u:['days','hours','min','sec'],unknown:'Time not known',note:'Time not known, so this counts to the start of the exam day',up:'Upcoming exams',done:'Finished',unit:'Unit',now:'Today',tom:'Tomorrow',in:n=>`In ${n} days`,same:'More than one exam this day',row:'Exams on back-to-back days',center:'Centre',gap:n=>`Study days in between: ${n}`,prog:(d,t)=>`${d} of ${t} finished`,img:'Save routine',res:'Taken exams & results',sat:'Exam held',out:'Result published',tba:'Result date not known',late:'Expected date passed, check the website',by:d=>`Result expected by ${d}`,see:'Result website',info:'Marks distribution',marks:'Total marks',q:'Questions',min:'Minutes',neg:'Lost per wrong answer',na:'Not confirmed, check the circular',src:'Source (unofficial, please verify)',check:'Night-before checklist',items:['Printed admit card','Registration card','Two black ballpoint pens','Read the admit card instructions','Plan centre, route and leaving time','Set an alarm and sleep on time'],theme:{auto:'Theme: auto',light:'Theme: light',dark:'Theme: dark'}}
+bn:{loc:'bn-BD',other:'English',title:'অ্যাডমিশন টাইমলাইন',next:'পরের পরীক্ষা',none:'সামনে আর কোনো পরীক্ষা নেই',today:'আজ পরীক্ষা',u:['দিন','ঘণ্টা','মিনিট','সেকেন্ড'],unknown:'সময় জানা যায়নি',note:'সময় জানা নেই, তাই পরীক্ষার দিন শুরু হওয়া পর্যন্ত গোনা হচ্ছে',up:'সামনের পরীক্ষা',done:'শেষ হওয়া',unit:'ইউনিট',now:'আজ',tom:'আগামীকাল',in:n=>`আর ${n} দিন`,same:'একই দিনে একাধিক পরীক্ষা',row:'পরপর দুই দিন পরীক্ষা',center:'সেন্টার',gap:n=>`মাঝে ${n} দিন পড়ার সময়`,prog:(d,t)=>`${t}টির মধ্যে ${d}টি শেষ`,img:'রুটিনের ছবি',map:'ম্যাপে দেখুন',travel:'যেতে লাগবে',leave:t=>`${t}-এর মধ্যে বের হোন`,merit:'মেরিট পজিশন',admit:'প্রবেশপত্র ডাউনলোড',unset:'জানা নেই',got:'প্রবেশপত্র নামিয়েছি',mine:'আমার তথ্য লিখুন',building:'সেন্টার ও ভবন',maplink:'ম্যাপ লিংক',travelin:'যেতে কত মিনিট',local:'শুধু এই ডিভাইসে থাকবে',seats:'মোট আসন',apps:'আবেদনকারী',per:'আসনপ্রতি আবেদনকারী',calc:'ক্যালকুলেটর',yes:'চলবে',no:'চলবে না',banned:'যা নেওয়া নিষেধ',choice:'সাবজেক্ট চয়েসের শেষ দিন',enrol:'ভর্তির শেষ দিন',fee:'ভর্তি ফি (টাকা)',res:'দেওয়া পরীক্ষা ও রেজাল্ট',sat:'পরীক্ষা হয়েছে',out:'রেজাল্ট প্রকাশিত',tba:'রেজাল্টের তারিখ জানা যায়নি',late:'সম্ভাব্য সময় পার, ওয়েবসাইট দেখুন',by:d=>`রেজাল্ট সম্ভবত ${d}-এর মধ্যে`,see:'রেজাল্টের ওয়েবসাইট',info:'মানবণ্টন',marks:'মোট নম্বর',q:'প্রশ্ন',min:'মিনিট',neg:'ভুল উত্তরে কাটা',na:'নিশ্চিত তথ্য পাইনি, বিজ্ঞপ্তি দেখুন',src:'সূত্র (অফিসিয়াল নয়, মিলিয়ে নিন)',check:'আগের রাতের চেকলিস্ট',items:['প্রবেশপত্র প্রিন্ট করা','রেজিস্ট্রেশন কার্ড','দুটি কালো বলপয়েন্ট কলম','প্রবেশপত্রের নির্দেশনা পড়া','সেন্টার, রুট আর বের হওয়ার সময় ঠিক করা','অ্যালার্ম দেওয়া, সময়মতো ঘুম'],theme:{auto:'থিম: অটো',light:'থিম: লাইট',dark:'থিম: ডার্ক'}},
+en:{loc:'en-GB',other:'বাংলা',title:'Admission Timeline',next:'Next exam',none:'No more exams ahead',today:'Exam today',u:['days','hours','min','sec'],unknown:'Time not known',note:'Time not known, so this counts to the start of the exam day',up:'Upcoming exams',done:'Finished',unit:'Unit',now:'Today',tom:'Tomorrow',in:n=>`In ${n} days`,same:'More than one exam this day',row:'Exams on back-to-back days',center:'Centre',gap:n=>`Study days in between: ${n}`,prog:(d,t)=>`${d} of ${t} finished`,img:'Save routine',map:'Open map',travel:'Travel time',leave:t=>`Leave by ${t}`,merit:'Merit position',admit:'Admit card download',unset:'not known',got:'I downloaded my admit card',mine:'Add my details',building:'Centre and building',maplink:'Map link',travelin:'Travel time in minutes',local:'Saved on this device only',seats:'Total seats',apps:'Applicants',per:'Applicants per seat',calc:'Calculator',yes:'Allowed',no:'Not allowed',banned:'Not allowed inside',choice:'Subject choice deadline',enrol:'Admission deadline',fee:'Admission fee (BDT)',res:'Taken exams & results',sat:'Exam held',out:'Result published',tba:'Result date not known',late:'Expected date passed, check the website',by:d=>`Result expected by ${d}`,see:'Result website',info:'Marks distribution',marks:'Total marks',q:'Questions',min:'Minutes',neg:'Lost per wrong answer',na:'Not confirmed, check the circular',src:'Source (unofficial, please verify)',check:'Night-before checklist',items:['Printed admit card','Registration card','Two black ballpoint pens','Read the admit card instructions','Plan centre, route and leaving time','Set an alarm and sleep on time'],theme:{auto:'Theme: auto',light:'Theme: light',dark:'Theme: dark'}}
 };
 const $=s=>document.querySelector(s);
 const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
@@ -84,11 +88,33 @@ const unit=e=>lang==='bn'?`${e.unit} ইউনিট`:`Unit ${e.unit}`;
 const all=[...EXAMS].sort((a,b)=>at(a)-at(b));
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
 const gap=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const uid=e=>e.uni+':'+e.unit+':'+e.date;
+const mineAll=()=>{try{return JSON.parse(get('mine','{}'))}catch(e){return{}}};
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dm=d=>day({date:d},{day:'numeric',month:'long'});
+function extra(e,v){
+  const out=[];
+  if(v.center)out.push(`${L().center}: ${esc(v.center)}`);
+  if(/^https?:\/\//.test(v.map||''))out.push(`<a href="${esc(v.map)}" target="_blank" rel="noopener" style="color:var(--pen)">${L().map}</a>`);
+  if(+v.mins>0){
+    out.push(`${L().travel}: ${num(+v.mins)} ${L().min}`);
+    if(e.time&&end(e)>Date.now())out.push(`<b>${L().leave(fmt(new Date(at(e)-(+v.mins+45)*6e4),{hour:'numeric',minute:'2-digit',hour12:true}))}</b>`);
+  }
+  if(v.merit)out.push(`<b>${L().merit}: ${esc(v.merit)}</b>`);
+  return out.join('<br>');
+}
+function mine(e,past){
+  const v=mineAll()[uid(e)]||{},a=INFO[e.uni+':'+e.unit]?.admit||{};
+  const f=(k,label,type='text')=>`<label style="display:block">${label}<input data-k="${k}" type="${type}" value="${esc(v[k])}" style="width:100%;padding:6px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px"></label>`;
+  const admit=past?'':`<p class="${!v.got&&a.from&&a.from<=today()?'warn':'mute'}">${L().admit}: ${a.from?dm(a.from):L().unset} – ${a.to?dm(a.to):L().unset}</p><label><input type="checkbox" data-k="got" ${v.got?'checked':''}> ${L().got}</label>`;
+  return `<div data-id="${esc(uid(e))}">${admit}<p class="extra mute">${extra(e,v)}</p><details><summary>${L().mine}</summary>${past?f('merit',L().merit):f('center',L().building)+f('map',L().maplink,'url')+f('mins',L().travelin,'number')}<p class="mute">${L().local}</p></details></div>`;
+}
 function info(e){
   const x=INFO[e.uni+':'+e.unit];
   if(!x)return '';
+  const yn=x.calc==null?null:x.calc?L().yes:L().no;
   const tr=(k,v)=>`<tr><td>${k}</td><td>${v==null?L().na:v}</td></tr>`;
-  return `<details><summary>${L().info}</summary><table>${tr(L().marks,x.marks&&num(x.marks))}${tr(L().q,x.q&&num(x.q))}${tr(L().min,x.min&&num(x.min))}${tr(L().neg,x.neg&&x.neg.toLocaleString(L().loc))}${(x.subjects||[]).map(([b,en,m])=>tr(lang==='bn'?b:en,m.toLocaleString(L().loc))).join('')}</table>${x.subjects?'':`<p class="mute">${L().na}</p>`}<a href="${x.src}" target="_blank" rel="noopener" style="color:var(--pen)">${L().src}</a></details>`;
+  return `<details><summary>${L().info}</summary><table>${tr(L().seats,x.seats&&num(x.seats))}${tr(L().apps,x.applicants&&num(x.applicants))}${x.seats&&x.applicants?tr(L().per,num(Math.round(x.applicants/x.seats))):''}${tr(L().calc,yn)}${tr(L().banned,x.banned&&x.banned[lang])}${tr(L().marks,x.marks&&num(x.marks))}${tr(L().q,x.q&&num(x.q))}${tr(L().min,x.min&&num(x.min))}${tr(L().neg,x.neg&&x.neg.toLocaleString(L().loc))}${(x.subjects||[]).map(([b,en,m])=>tr(lang==='bn'?b:en,m.toLocaleString(L().loc))).join('')}</table>${x.subjects?'':`<p class="mute">${L().na}</p>`}<a href="${x.src}" target="_blank" rel="noopener" style="color:var(--pen)">${L().src}</a></details>`;
 }
 function checklist(n){
   const box=$('#check');box.hidden=!n;
@@ -125,7 +151,7 @@ function results(done){
     const r=e.result||{},left=r.by?gap(today(),r.by):null;
     const when=r.by?day({date:r.by},{day:'numeric',month:'long'}):'';
     const status=r.out?L().out:!r.by?L().tba:left<0?L().late:`${L().by(when)} · ${left?L().in(num(left)):L().now}`;
-    return `<div class="card"><h3>${name(e)}, ${unit(e)}</h3><p class="mute">${L().sat}: ${day(e,{day:'numeric',month:'long'})}</p><p class="left${r.out||left<0?' warn':''}">${status}</p>${r.url?`<a href="${r.url}" target="_blank" rel="noopener" style="color:var(--pen)">${L().see}</a>`:''}</div>`;
+    return `<div class="card"><h3>${name(e)}, ${unit(e)}</h3><p class="mute">${L().sat}: ${day(e,{day:'numeric',month:'long'})}</p><p class="left${r.out||left<0?' warn':''}">${status}</p>${[['choiceBy',L().choice],['admitBy',L().enrol]].map(([k,l])=>`<p class="mute">${l}: ${r[k]?dm(r[k]):L().unset}</p>`).join('')}<p class="mute">${L().fee}: ${r.fee?num(r.fee):L().unset}</p>${mine(e,true)}${r.url?`<a href="${r.url}" target="_blank" rel="noopener" style="color:var(--pen)">${L().see}</a>`:''}</div>`;
   }).join('');
 }
 function rows(exams,past){
@@ -136,7 +162,7 @@ function rows(exams,past){
     const warn=(same.length>1?`<span class="warn">${L().same}</span>`:'');
     return between+`<section class="row${past?' past':''}"><div class="day"><b>${day(f,{day:'numeric'})}</b><div>${day(f,{month:'long'})}</div><div class="mute">${day(f,{weekday:'long'})}</div></div>
 <div>${past?'':`<p class="left${n<=3?' warn':''}">${n===0?L().now:n===1?L().tom:L().in(num(n))}${warn}</p>`}
-${same.map(e=>`<div class="card"><h3>${name(e)}</h3><p><b>${unit(e)}</b></p><p class="mute">${time(e)}</p>${e.center?`<p class="mute">${L().center}: ${e.center}</p>`:''}${e.note?`<p class="mute">${e.note[lang]}</p>`:''}${past?'':info(e)}</div>`).join('')}</div></section>`;
+${same.map(e=>`<div class="card"><h3>${name(e)}</h3><p><b>${unit(e)}</b></p><p class="mute">${time(e)}</p>${e.center?`<p class="mute">${L().center}: ${e.center}</p>`:''}${e.note?`<p class="mute">${e.note[lang]}</p>`:''}${past?'':info(e)}${mine(e,past)}</div>`).join('')}</div></section>`;
   }).join('');
 }
 function draw(){
@@ -166,6 +192,15 @@ function prefs(){
 }
 $('#img').onclick=saveImage;
 $('#check').onchange=()=>set('check:'+$('#check').dataset.date,JSON.stringify([...$('#check').querySelectorAll('input:checked')].map(i=>i.value)));
+$('#list').onchange=ev=>{
+  const k=ev.target.dataset.k,box=ev.target.closest('[data-id]');if(!k)return;
+  const m=mineAll(),id=box.dataset.id;
+  m[id]={...m[id],[k]:k==='got'?ev.target.checked:ev.target.value.trim()};
+  set('mine',JSON.stringify(m));
+  const e=all.find(x=>uid(x)===id);
+  box.querySelector('.extra').innerHTML=extra(e,m[id]);
+  if(k==='got')box.querySelector('p').className=ev.target.checked?'mute':'warn';
+};
 $('#lang').onclick=()=>{lang=lang==='bn'?'en':'bn';set('lang',lang);prefs()};
 $('#theme').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];set('theme',theme);prefs()};
 prefs();

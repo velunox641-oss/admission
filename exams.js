@@ -30,3 +30,12 @@ const INFO = {
   "jnu:D": { marks: 72, q: 96, min: 60, src: "https://smartsohay.com/admission/jnu/unit-d", subjects: [["বাংলা","Bangla",24],["ইংরেজি","English",24],["গণিত (Intelligence) ও সাধারণ জ্ঞান","Maths (Intelligence) & GK",24]] },
   "ru:A": { marks: 100, q: 80, min: 60, neg: 0.25, src: "https://universityadmission.bd/ru/admission-circular/", subjects: [["বাংলা","Bangla",35],["ইংরেজি","English",35],["সাধারণ জ্ঞান","General Knowledge",30]] },
 };
+
+/* বাড়তি তথ্য। যা জানবেন, যোগ করুন:
+   seats, applicants, calc: true/false, banned: {bn,en}, admit: {from:"2026-12-25", to:""}
+   রেজাল্টের পরের তারিখ ও ফি: EXAMS-এর result-এ choiceBy, admitBy, fee */
+const add = (k, o) => INFO[k] = { src: DU, ...INFO[k], ...o };
+add("jnu:B", { seats: 825 });
+add("jnu:D", { seats: 635 });
+for (const k of ["ju:E", "ju:B", "ju:C (Male)"]) add(k, { admit: { from: "2026-12-25" } });
+add("ju:B", { seats: 396 });
