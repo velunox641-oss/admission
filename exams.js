@@ -11,5 +11,17 @@ const EXAMS = [
   { uni: "jnu", unit: "B", date: "2027-01-15", time: "10:00" },
   { uni: "ju",  unit: "C (Male)", date: "2027-01-18", time: "" },
   { uni: "jnu", unit: "D", date: "2027-01-23", time: "10:00" },
-  { uni: "ru",  unit: "A", date: "2027-02-20", time: "" },
+  { uni: "ru",  unit: "A", date: "2027-02-20", time: "11:00",
+    note: { bn: "দুই শিফট: সকাল ১১টা বা দুপুর ২টা। প্রবেশপত্রে নিজেরটা দেখে নিন।", en: "Two shifts: 11 AM or 2 PM. Check yours on the admit card." } },
 ];
+
+/* মানবণ্টন: ২৪ ডিসেম্বর ২০২৬-এ অনলাইনে পাওয়া অনানুষ্ঠানিক সূত্র থেকে। বিজ্ঞপ্তির সাথে মিলিয়ে নিন। */
+const JU = { marks: 90, q: 80, min: 55, neg: 0.2, src: "https://oddhoyonai.com/universities/jahangirnagar-university" };
+const INFO = {
+  "ju:E": { ...JU, subjects: [["বাংলা","Bangla",22.5],["ইংরেজি","English",22.5],["হিসাববিজ্ঞান / গণিত ও Analytical Ability","Accounting / Maths & Analytical Ability",22.5],["ব্যবস্থাপনা / ব্যবসায় সাধারণ জ্ঞান","Management / Business GK",22.5]] },
+  "ju:B": { ...JU, subjects: [["বাংলা","Bangla",22.5],["ইংরেজি","English",22.5],["সাধারণ গণিত","General Maths",22.5],["সাধারণ জ্ঞান","General Knowledge",16.875],["যৌক্তিক বিশ্লেষণ","Logical Analysis",5.625]] },
+  "ju:C (Male)": { ...JU },
+  "jnu:B": { marks: 72, q: 96, min: 60, src: "https://shikshasangbad.com/admission/25432/" },
+  "jnu:D": { marks: 72, q: 96, min: 60, src: "https://smartsohay.com/admission/jnu/unit-d", subjects: [["বাংলা","Bangla",24],["ইংরেজি","English",24],["গণিত (Intelligence) ও সাধারণ জ্ঞান","Maths (Intelligence) & GK",24]] },
+  "ru:A": { marks: 100, q: 80, min: 60, neg: 0.25, src: "https://universityadmission.bd/ru/admission-circular/", subjects: [["বাংলা","Bangla",35],["ইংরেজি","English",35],["সাধারণ জ্ঞান","General Knowledge",30]] },
+};
