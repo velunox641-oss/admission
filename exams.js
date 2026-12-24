@@ -1,11 +1,16 @@
 /* ===== শুধু এই ফাইলটা বদলাবেন =====
    date: "বছর-মাস-দিন" | time: ২৪ ঘণ্টার হিসাবে (বাংলাদেশ সময়), জানা না থাকলে "" */
 const UNIS = {
+  du:  { bn: "ঢাকা বিশ্ববিদ্যালয়", en: "University of Dhaka" },
   ju:  { bn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", en: "Jahangirnagar University" },
   jnu: { bn: "জগন্নাথ বিশ্ববিদ্যালয়", en: "Jagannath University" },
   ru:  { bn: "রাজশাহী বিশ্ববিদ্যালয়", en: "University of Rajshahi" },
 };
+/* রেজাল্ট: by = সম্ভাব্য শেষ তারিখ, প্রকাশ হলে out: true যোগ করুন */
+const DU = "https://admission.eis.du.ac.bd";
 const EXAMS = [
+  { uni: "du",  unit: "A", date: "2026-12-12", time: "11:00", result: { by: "2027-01-09", url: DU } },
+  { uni: "du",  unit: "B", date: "2026-12-12", time: "11:00", result: { by: "2027-01-19", url: DU } },
   { uni: "ju",  unit: "E", date: "2027-01-11", time: "" },
   { uni: "ju",  unit: "B", date: "2027-01-14", time: "" },
   { uni: "jnu", unit: "B", date: "2027-01-15", time: "10:00" },
