@@ -10,11 +10,11 @@ const UNIS = {
 const DU = "https://admission.eis.du.ac.bd";
 const EXAMS = [
   { uni: "du",  unit: "A", date: "2026-12-12", time: "11:00", result: { by: "2027-01-09", url: DU } },
-  { uni: "du",  unit: "B", date: "2026-12-12", time: "11:00", result: { by: "2027-01-19", url: DU } },
-  { uni: "ju",  unit: "E", date: "2027-01-11", time: "" },
-  { uni: "ju",  unit: "B", date: "2027-01-14", time: "" },
+  { uni: "du",  unit: "B", date: "2026-12-19", time: "11:00", result: { by: "2027-01-19", url: DU } },
+  { uni: "ju",  unit: "E", date: "2027-01-11", time: "15:15" },
+  { uni: "ju",  unit: "B", date: "2027-01-14", time: "13:50" },
   { uni: "jnu", unit: "B", date: "2027-01-15", time: "10:00" },
-  { uni: "ju",  unit: "C (Male)", date: "2027-01-18", time: "" },
+  { uni: "ju",  unit: "C (Male)", date: "2027-01-18", time: "09:00" },
   { uni: "jnu", unit: "D", date: "2027-01-23", time: "10:00" },
   { uni: "ru",  unit: "A", date: "2027-02-20", time: "11:00",
     note: { bn: "দুই শিফট: সকাল ১১টা বা দুপুর ২টা। প্রবেশপত্রে নিজেরটা দেখে নিন।", en: "Two shifts: 11 AM or 2 PM. Check yours on the admit card." } },
@@ -39,3 +39,13 @@ add("jnu:B", { seats: 825 });
 add("jnu:D", { seats: 635 });
 for (const k of ["ju:E", "ju:B", "ju:C (Male)"]) add(k, { admit: { from: "2026-12-25" } });
 add("ju:B", { seats: 396 });
+
+/* জাবির প্রবেশপত্র থেকে */
+for (const k of ["ju:E", "ju:B", "ju:C (Male)"]) add(k, {
+  min: 60, calc: false, admit: { from: "2026-12-25", untilExam: true },
+  banned: { bn: "ক্যালকুলেটর, মোবাইল, ঘড়ি, যেকোনো ডিভাইস", en: "Calculator, phone, watch, any device" },
+  rules: {
+    bn: ["প্রবেশপত্র অবশ্যই রঙিন প্রিন্ট", "প্রবেশপত্রের মূল কপি ও SSC/সমমানের মূল রেজিস্ট্রেশন কার্ড সাথে রাখুন", "সাধারণ বলপেন আনুন", "শুরুর অন্তত ১০ মিনিট আগে হলে ঢুকুন", "সময় দেখার ঘড়ি হলে থাকবে", "ভর্তির পরের কাজেও প্রবেশপত্র লাগবে"],
+    en: ["Print the admit card in colour", "Bring the original admit card and original SSC registration card", "Bring an ordinary ballpoint pen", "Enter at least 10 minutes early", "A clock is provided in the hall", "Keep the admit card for admission steps later"]
+  }
+});

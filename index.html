@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#111214);--card:light-dark(#fff,#1b1d21);--ink:light-dark(#17181c,#f1f0ec);--mute:light-dark(#62646d,#a4a6ae);--line:light-dark(#e4e2da,#2d3036);--pen:light-dark(#1f5f4a,#7fd1b2);--on:light-dark(#fff,#0d1f18);--red:light-dark(#b02a37,#ff8f98)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1526);--card:light-dark(#fff,#19223a);--ink:light-dark(#14203f,#eef1fb);--mute:light-dark(#56617d,#a8b2ce);--line:light-dark(#dbe1ef,#2c3757);--pen:light-dark(#2747d9,#93a8ff);--on:light-dark(#fff,#0f1526);--red:light-dark(#b3213f,#ff8aa0)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,10 +22,10 @@ button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 .top{display:flex;gap:6px;justify-content:flex-end;font-size:.85rem}
 .top button{border:1px solid var(--line);border-radius:20px;padding:3px 12px}
-#hero{padding:28px 0 20px}
-#hero h1{font-size:1.7rem}
-.clock{display:flex;gap:18px;margin-top:12px;color:var(--mute);font-size:.85rem}
-.num{display:block;font-size:2.6rem;font-weight:800;color:var(--pen);font-variant-numeric:tabular-nums}
+#hero{background:var(--pen);color:var(--on);border-radius:16px;padding:20px;text-align:center;margin:14px 0 18px}
+#hero h1{font-size:1.5rem}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;font-size:.9rem}
+.num{display:block;font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums}
 progress{width:100%;height:4px;accent-color:var(--pen)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:16px 0}
 .tabs button{padding:6px;border-radius:9px}
@@ -60,9 +60,7 @@ footer{margin-top:32px;text-align:center;font-size:.85rem;color:var(--mute)}
 <div id="prog"></div>
 <nav class="tabs" role="tablist"></nav>
 <div id="list"></div>
-<footer style="margin-top:40px;text-align:center;font-size:.9rem;color:var(--mute)">
-Developed by <a href="https://rr-uchchash360.github.io/connect/" target="_blank" rel="noopener" style="color:var(--pen)">Md. Rafiur Rahman</a>
-</footer>
+<footer><p><label style="cursor:pointer;text-decoration:underline"><span id="imp-t">আমার তথ্য ফাইল থেকে আনুন</span><input id="imp" type="file" accept=".json" hidden></label></p><!-- ডামি লিংক বদলে দিন -->Developed by <a href="https://rr-uchchash360.github.io/connect/" target="_blank" rel="noopener">Md. Rafiur Rahman</a></footer>
 </main>
 <script src="exams.js"></script>
 <script>
@@ -102,13 +100,15 @@ const sec=(title,body)=>`<div class="sec"><h2>${title}</h2>${body}</div>`;
 const link=(url,text)=>/^https?:\/\//.test(url||'')?`<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`:'';
 const field=(v,k,label,type='text')=>`<label class="field">${label}<input data-k="${k}" type="${type}" value="${esc(v[k])}"></label>`;
 const n2=v=>v==null?null:v.toLocaleString(L().loc);
+const rules=x=>x.rules?`<ul style="padding-left:18px">${x.rules[lang].map(r=>`<li>${r}</li>`).join('')}</ul>`:'';
+const place=v=>[v.center,v.room&&L().room+': '+v.room,v.roll&&L().roll+': '+v.roll].filter(Boolean).map(esc).join(' · ');
 function upBody(e,v){
   const x=INFO[e.uni+':'+e.unit]||{},a=x.admit||{};
-  return sec(L().admit,kv(L().from,dm(a.from))+kv(L().to,dm(a.to))+`<label class="tick"><input type="checkbox" data-k="got" ${v.got?'checked':''}>${L().got}</label>`)
-  +sec(L().center,(e.center?kv(L().center,esc(e.center)):'')+field(v,'center',L().building)+field(v,'map',L().maplink,'url')+`<p>${link(v.map,L().map)}</p><p class="mute">${L().local}</p>`)
+  return sec(L().admit,kv(L().from,dm(a.from))+kv(L().to,a.untilExam?L().examday:dm(a.to))+`<label class="tick"><input type="checkbox" data-k="got" ${v.got?'checked':''}>${L().got}</label>`)
+  +sec(L().center,(e.center?kv(L().center,esc(e.center)):'')+field(v,'center',L().building)+field(v,'room',L().room)+field(v,'roll',L().roll)+field(v,'map',L().maplink,'url')+`<p>${link(v.map,L().map)}</p><p class="mute">${L().local}</p>`)
   +sec(L().info,kv(L().marks,n2(x.marks))+kv(L().q,n2(x.q))+kv(L().min,n2(x.min))+kv(L().neg,n2(x.neg))+(x.subjects||[]).map(([b,en,m])=>kv(lang==='bn'?b:en,n2(m))).join(''))
   +sec(L().comp,kv(L().seats,n2(x.seats))+kv(L().apps,n2(x.applicants))+kv(L().per,x.seats&&x.applicants?num(Math.round(x.applicants/x.seats)):null))
-  +sec(L().rules,kv(L().calc,x.calc==null?null:x.calc?L().yes:L().no)+kv(L().banned,x.banned?.[lang])+(e.note?`<p class="mute">${e.note[lang]}</p>`:''))
+  +sec(L().rules,kv(L().calc,x.calc==null?null:x.calc?L().yes:L().no)+kv(L().banned,x.banned?.[lang])+(e.note?`<p class="mute">${e.note[lang]}</p>`:'')+rules(x))
   +(x.src?`<p class="mute">${link(x.src,L().src)}</p>`:'');
 }
 function doneBody(e,v){
@@ -128,6 +128,7 @@ function card(e,past){
 <div class="date"><b>${day(e,{day:'numeric'})}</b>${day(e,{month:'short'})}</div>
 <div class="info"><h3>${name(e)}</h3><p><b>${unit(e)}</b> · ${day(e,{weekday:'long'})}</p>
 <p class="mute">${past?status(e):`${time(e)} · <span class="${d<=3?'warn':''}">${d===0?L().now:d===1?L().tom:L().in(num(d))}</span>`}</p>
+${!past&&place(v)?`<p class="mute">${place(v)}</p>`:''}
 ${alert?`<p class="warn">${L().pending}</p>`:''}</div></summary>
 <div class="body">${past?doneBody(e,v):upBody(e,v)}</div></details>`;
 }
@@ -143,7 +144,7 @@ function list(){
   else if(tab==='res')h=[...done].reverse().map(e=>card(e,true)).join('');
   else if(n){
     let on=[];try{on=JSON.parse(get('check:'+n.date,'[]'))}catch(x){}
-    h=`<div class="card body" data-date="${n.date}">${sec(dm(n.date),L().items.map((t,i)=>`<label class="tick"><input type="checkbox" value="${i}" ${on.includes(String(i))?'checked':''}>${t}</label>`).join(''))}</div>`;
+    h=`<div class="card body" data-date="${n.date}">${sec(dm(n.date),L().items.map((t,i)=>`<label class="tick"><input type="checkbox" value="${i}" ${on.includes(String(i))?'checked':''}>${t}</label>`).join(''))}${sec(name(n)+', '+unit(n),place(mineAll()[uid(n)]||{})+rules(INFO[n.uni+':'+n.unit]||{}))}</div>`;
   }
   $('#list').innerHTML=h||`<p class="gap">${L().empty}</p>`;
   $('#prog').innerHTML=`<p class="mute">${L().prog(num(done.length),num(all.length))}</p><progress max="${all.length||1}" value="${done.length}"></progress>`;
@@ -153,7 +154,7 @@ function draw(){
   if(n){
     const t=Math.max(0,Math.floor((at(n)-Date.now())/1000));
     const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
-    $('#hero').innerHTML=`<p class="mute">${L().next}</p><h1>${name(n)}, ${unit(n)}</h1><p>${day(n,{weekday:'long',day:'numeric',month:'long'})}, ${time(n)}</p>`+(t?`<div class="clock">${v.map((x,i)=>`<div><span class="num">${num(x)}</span>${L().u[i]}</div>`).join('')}</div>${n.time?'':`<p class="mute">${L().note}</p>`}`:`<h1>${L().today}</h1>`);
+    $('#hero').innerHTML=`<p>${L().next}</p><h1>${name(n)}, ${unit(n)}</h1><p>${day(n,{weekday:'long',day:'numeric',month:'long'})}, ${time(n)}</p>`+(t?`<div class="clock">${v.map((x,i)=>`<div><span class="num">${num(x)}</span>${L().u[i]}</div>`).join('')}</div>${n.time?'':`<p>${L().note}</p>`}`:`<h1>${L().today}</h1>`);
   }else $('#hero').innerHTML=`<h1>${L().none}</h1>`;
   const k=lang+today()+done.length;
   if(k!==key){key=k;list()}
@@ -163,7 +164,7 @@ async function saveImage(){
   c.width=1080;c.height=Math.max(1920,420+up.length*230);
   await Promise.all([document.fonts.load('600 40px "Hind Siliguri"','অa'),document.fonts.load('400 40px "Hind Siliguri"','অa')]).catch(()=>{});
   const g=c.getContext('2d'),dark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
-  const [bg,ink,pen,line]=dark?['#111214','#f1f0ec','#7fd1b2','#2d3036']:['#f6f5f1','#17181c','#1f5f4a','#e4e2da'];
+  const [bg,ink,pen,line]=dark?['#0f1526','#eef1fb','#93a8ff','#2c3757']:['#f4f6fb','#14203f','#2747d9','#dbe1ef'];
   const text=(t,x,y,size,color,w=600)=>{g.fillStyle=color;g.font=`${w} ${size}px "Hind Siliguri",sans-serif`;g.fillText(t,x,y,1080-x-60)};
   g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
   text(L().title,70,260,64,ink);
@@ -183,12 +184,16 @@ async function saveImage(){
 }
 function prefs(){
   document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.title=L().title;
-  $('#lang').textContent=L().other;$('#theme').textContent=L().theme[theme];$('#img').textContent=L().img;
+  $('#lang').textContent=L().other;$('#theme').textContent=L().theme[theme];$('#img').textContent=L().img;$('#imp-t').textContent=L().imp;
   key='';draw();
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
 }
 Object.assign(T.bn,{tab:{up:'রুটিন',res:'রেজাল্ট',check:'চেকলিস্ট'},from:'শুরু',to:'শেষ',comp:'আসন ও প্রতিযোগিতা',rules:'পরীক্ষার নিয়ম',after:'রেজাল্টের পরে',pending:'প্রবেশপত্র নামানো বাকি',empty:'এখানে কিছু নেই'});
 Object.assign(T.en,{tab:{up:'Routine',res:'Results',check:'Checklist'},from:'Starts',to:'Ends',comp:'Seats & competition',rules:'Exam rules',after:'After the result',pending:'Admit card not downloaded',empty:'Nothing here yet'});
+Object.assign(T.bn,{room:'রুম',roll:'রোল',examday:'পরীক্ষার দিন পর্যন্ত',imp:'আমার তথ্য ফাইল থেকে আনুন',ok:'তথ্য যোগ হয়েছে',bad:'ফাইলটি পড়া যায়নি'});
+Object.assign(T.en,{room:'Room',roll:'Roll',examday:'Until exam day',imp:'Import my details from file',ok:'Details added',bad:'Could not read the file'});
+T.bn.items=['প্রবেশপত্র প্রিন্ট (জাবির জন্য রঙিন)','মূল রেজিস্ট্রেশন কার্ড','সাধারণ বলপেন','প্রবেশপত্রের নির্দেশনা পড়া','সেন্টার ও রুম দেখে রাখা','অ্যালার্ম দেওয়া, সময়মতো ঘুম'];
+T.en.items=['Printed admit card (in colour for JU)','Original registration card','Ordinary ballpoint pen','Read the admit card instructions','Check the building and room','Set an alarm and sleep on time'];
 $('.tabs').onclick=ev=>{const t=ev.target.dataset.t;if(t){tab=t;list()}};
 $('#list').addEventListener('toggle',ev=>{const d=ev.target;d.open?opened.add(d.dataset.id):opened.delete(d.dataset.id)},true);
 $('#list').onchange=ev=>{
@@ -197,9 +202,17 @@ $('#list').onchange=ev=>{
   const k=el.dataset.k,id=el.closest('[data-id]').dataset.id,m=mineAll();
   m[id]={...m[id],[k]:k==='got'?el.checked:el.value.trim()};
   set('mine',JSON.stringify(m));
-  if(k==='got'||k==='map')list();
+  list();
 };
 $('#img').onclick=saveImage;
+$('#imp').onchange=async ev=>{
+  try{
+    const d=JSON.parse(await ev.target.files[0].text()),m=mineAll();
+    for(const k in d)m[k]={...m[k],...d[k]};
+    set('mine',JSON.stringify(m));list();alert(L().ok);
+  }catch(x){alert(L().bad)}
+  ev.target.value='';
+};
 $('#lang').onclick=()=>{lang=lang==='bn'?'en':'bn';set('lang',lang);prefs()};
 $('#theme').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];set('theme',theme);prefs()};
 prefs();
