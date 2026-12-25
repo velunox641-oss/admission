@@ -10,53 +10,57 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1526);--card:light-dark(#fff,#19223a);--ink:light-dark(#14203f,#eef1fb);--mute:light-dark(#56617d,#a8b2ce);--line:light-dark(#dbe1ef,#2c3757);--pen:light-dark(#2747d9,#93a8ff);--on:light-dark(#fff,#0f1526);--red:light-dark(#b3213f,#ff8aa0)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#111214);--card:light-dark(#fff,#1b1d21);--ink:light-dark(#17181c,#f1f0ec);--mute:light-dark(#62646d,#a4a6ae);--line:light-dark(#e4e2da,#2d3036);--pen:light-dark(#1f5f4a,#7fd1b2);--on:light-dark(#fff,#0d1f18);--red:light-dark(#b02a37,#ff8f98)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px 40px}
-main{max-width:600px;margin:auto}
-h1,h2,h3,.num,.day b{font-family:"Anek Bangla",sans-serif;line-height:1.3}
-nav{display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px}
-button{font:600 .9rem "Hind Siliguri",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:5px 14px;cursor:pointer}
-button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
-#hero{background:var(--pen);color:var(--on);border-radius:16px;padding:20px;text-align:center}
-#hero h1{font-size:1.5rem}
-.clock{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;font-size:.9rem}
-.num{display:block;font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums}
-h2{font-size:1.2rem;margin:36px 0 14px}
-.row{display:grid;grid-template-columns:80px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-.day{text-align:center}
-.day b{display:block;font-size:2.2rem;font-weight:800;color:var(--pen)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
-h3{font-size:1.15rem;margin-bottom:6px}
-.mute{color:var(--mute);font-size:.95rem}
-.left{font-weight:600;color:var(--pen);margin-bottom:8px}
-.warn{color:var(--red);font-weight:600;display:block}
-.past{opacity:.55}
-#check{margin-top:14px}
-summary{cursor:pointer;font-weight:600}
-#check label{display:flex;gap:10px;align-items:center;padding:5px 0}
-#check input{width:18px;height:18px;accent-color:var(--pen)}
-.card details{margin-top:8px}
-table{width:100%;border-collapse:collapse;margin:6px 0}
-td{border-top:1px solid var(--line);padding:3px 0}
-td+td{text-align:right;white-space:nowrap;padding-left:8px}
-#prog{margin-top:18px}
-progress{width:100%;height:8px;accent-color:var(--pen)}
-.gap{text-align:center;font-size:.9rem;padding:6px;color:var(--mute);border-top:1px dashed var(--line)}
-.gap.warn{color:var(--red)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+main{max-width:560px;margin:auto}
+h1,h2,h3,.num,.date b{font-family:"Anek Bangla",sans-serif;line-height:1.3}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.top{display:flex;gap:6px;justify-content:flex-end;font-size:.85rem}
+.top button{border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+#hero{padding:28px 0 20px}
+#hero h1{font-size:1.7rem}
+.clock{display:flex;gap:18px;margin-top:12px;color:var(--mute);font-size:.85rem}
+.num{display:block;font-size:2.6rem;font-weight:800;color:var(--pen);font-variant-numeric:tabular-nums}
+progress{width:100%;height:4px;accent-color:var(--pen)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:16px 0}
+.tabs button{padding:6px;border-radius:9px}
+.tabs button[aria-selected=true]{background:var(--card);font-weight:600}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{display:flex;gap:14px;align-items:center;padding:14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.date{width:58px;text-align:center;border-right:1px solid var(--line);padding-right:10px;flex:none;font-size:.85rem}
+.date b{display:block;font-size:1.9rem;font-weight:800}
+.info{flex:1;min-width:0}
+.info h3{font-size:1.05rem}
+.mute{color:var(--mute);font-size:.9rem}
+.warn{color:var(--red);font-weight:600}
+.gap{text-align:center;font-size:.85rem;margin:0 0 10px;color:var(--mute)}
+.body{padding:0 14px 14px}
+.sec{border-top:1px solid var(--line);padding:12px 0}
+.sec h2{font-size:.95rem;color:var(--pen);margin-bottom:4px}
+.kv{display:flex;justify-content:space-between;gap:12px}
+.kv span:last-child{text-align:right}
+.field{display:block;margin-top:6px;font-size:.85rem;color:var(--mute)}
+.field input{display:block;width:100%;padding:7px 10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.tick{display:flex;gap:10px;align-items:center;padding:5px 0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pen)}
+a{color:var(--pen)}
+footer{margin-top:32px;text-align:center;font-size:.85rem;color:var(--mute)}
 </style>
 </head>
 <body>
 <main>
-<nav><button id="img"></button><button id="lang"></button><button id="theme"></button></nav>
+<div class="top"><button id="img"></button><button id="lang"></button><button id="theme"></button></div>
 <header id="hero"></header>
-<details id="check" class="card"></details>
 <div id="prog"></div>
+<nav class="tabs" role="tablist"></nav>
 <div id="list"></div>
 <footer style="margin-top:40px;text-align:center;font-size:.9rem;color:var(--mute)">
-<!-- ডামি লিংক: নিচের href আর নাম বদলে দিন -->
 Developed by <a href="https://rr-uchchash360.github.io/connect/" target="_blank" rel="noopener" style="color:var(--pen)">Md. Rafiur Rahman</a>
 </footer>
 </main>
@@ -88,47 +92,78 @@ const unit=e=>lang==='bn'?`${e.unit} ইউনিট`:`Unit ${e.unit}`;
 const all=[...EXAMS].sort((a,b)=>at(a)-at(b));
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
 const gap=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+let tab='up';const opened=new Set();
 const uid=e=>e.uni+':'+e.unit+':'+e.date;
-const mineAll=()=>{try{return JSON.parse(get('mine','{}'))}catch(e){return{}}};
+const mineAll=()=>{try{return JSON.parse(get('mine','{}'))}catch(x){return{}}};
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dm=d=>day({date:d},{day:'numeric',month:'long'});
-function extra(e,v){
-  const out=[];
-  if(v.center)out.push(`${L().center}: ${esc(v.center)}`);
-  if(/^https?:\/\//.test(v.map||''))out.push(`<a href="${esc(v.map)}" target="_blank" rel="noopener" style="color:var(--pen)">${L().map}</a>`);
-  if(+v.mins>0){
-    out.push(`${L().travel}: ${num(+v.mins)} ${L().min}`);
-    if(e.time&&end(e)>Date.now())out.push(`<b>${L().leave(fmt(new Date(at(e)-(+v.mins+45)*6e4),{hour:'numeric',minute:'2-digit',hour12:true}))}</b>`);
+const dm=d=>d?day({date:d},{day:'numeric',month:'long'}):L().unset;
+const kv=(k,v)=>`<div class="kv"><span class="mute">${k}</span><span>${v??L().unset}</span></div>`;
+const sec=(title,body)=>`<div class="sec"><h2>${title}</h2>${body}</div>`;
+const link=(url,text)=>/^https?:\/\//.test(url||'')?`<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`:'';
+const field=(v,k,label,type='text')=>`<label class="field">${label}<input data-k="${k}" type="${type}" value="${esc(v[k])}"></label>`;
+const n2=v=>v==null?null:v.toLocaleString(L().loc);
+function upBody(e,v){
+  const x=INFO[e.uni+':'+e.unit]||{},a=x.admit||{};
+  return sec(L().admit,kv(L().from,dm(a.from))+kv(L().to,dm(a.to))+`<label class="tick"><input type="checkbox" data-k="got" ${v.got?'checked':''}>${L().got}</label>`)
+  +sec(L().center,(e.center?kv(L().center,esc(e.center)):'')+field(v,'center',L().building)+field(v,'map',L().maplink,'url')+`<p>${link(v.map,L().map)}</p><p class="mute">${L().local}</p>`)
+  +sec(L().info,kv(L().marks,n2(x.marks))+kv(L().q,n2(x.q))+kv(L().min,n2(x.min))+kv(L().neg,n2(x.neg))+(x.subjects||[]).map(([b,en,m])=>kv(lang==='bn'?b:en,n2(m))).join(''))
+  +sec(L().comp,kv(L().seats,n2(x.seats))+kv(L().apps,n2(x.applicants))+kv(L().per,x.seats&&x.applicants?num(Math.round(x.applicants/x.seats)):null))
+  +sec(L().rules,kv(L().calc,x.calc==null?null:x.calc?L().yes:L().no)+kv(L().banned,x.banned?.[lang])+(e.note?`<p class="mute">${e.note[lang]}</p>`:''))
+  +(x.src?`<p class="mute">${link(x.src,L().src)}</p>`:'');
+}
+function doneBody(e,v){
+  const r=e.result||{};
+  return sec(L().after,kv(L().choice,dm(r.choiceBy))+kv(L().enrol,dm(r.admitBy))+kv(L().fee,n2(r.fee))+field(v,'merit',L().merit)+`<p class="mute">${L().local}</p><p>${link(r.url,L().see)}</p>`);
+}
+function status(e){
+  const r=e.result||{};
+  if(r.out)return `<span class="warn">${L().out}</span>`;
+  if(!r.by)return L().tba;
+  return gap(today(),r.by)<0?L().late:L().by(dm(r.by));
+}
+function card(e,past){
+  const v=mineAll()[uid(e)]||{},d=gap(today(),e.date),a=INFO[e.uni+':'+e.unit]?.admit;
+  const alert=!past&&!v.got&&a?.from&&a.from<=today();
+  return `<details class="card" data-id="${esc(uid(e))}" ${opened.has(uid(e))?'open':''}><summary>
+<div class="date"><b>${day(e,{day:'numeric'})}</b>${day(e,{month:'short'})}</div>
+<div class="info"><h3>${name(e)}</h3><p><b>${unit(e)}</b> · ${day(e,{weekday:'long'})}</p>
+<p class="mute">${past?status(e):`${time(e)} · <span class="${d<=3?'warn':''}">${d===0?L().now:d===1?L().tom:L().in(num(d))}</span>`}</p>
+${alert?`<p class="warn">${L().pending}</p>`:''}</div></summary>
+<div class="body">${past?doneBody(e,v):upBody(e,v)}</div></details>`;
+}
+const split=()=>({up:all.filter(e=>end(e)>Date.now()),done:all.filter(e=>end(e)<=Date.now())});
+function list(){
+  const {up,done}=split(),n=up[0];
+  $('.tabs').innerHTML=['up','res','check'].map(t=>`<button role="tab" data-t="${t}" aria-selected="${t===tab}">${L().tab[t]}</button>`).join('');
+  let h='';
+  if(tab==='up')h=up.map((e,i)=>{
+    const f=i?gap(up[i-1].date,e.date)-1:null;
+    return (f===null?'':f>0?`<p class="gap">${L().gap(num(f))}</p>`:`<p class="gap warn">${f===0?L().row:L().same}</p>`)+card(e);
+  }).join('');
+  else if(tab==='res')h=[...done].reverse().map(e=>card(e,true)).join('');
+  else if(n){
+    let on=[];try{on=JSON.parse(get('check:'+n.date,'[]'))}catch(x){}
+    h=`<div class="card body" data-date="${n.date}">${sec(dm(n.date),L().items.map((t,i)=>`<label class="tick"><input type="checkbox" value="${i}" ${on.includes(String(i))?'checked':''}>${t}</label>`).join(''))}</div>`;
   }
-  if(v.merit)out.push(`<b>${L().merit}: ${esc(v.merit)}</b>`);
-  return out.join('<br>');
+  $('#list').innerHTML=h||`<p class="gap">${L().empty}</p>`;
+  $('#prog').innerHTML=`<p class="mute">${L().prog(num(done.length),num(all.length))}</p><progress max="${all.length||1}" value="${done.length}"></progress>`;
 }
-function mine(e,past){
-  const v=mineAll()[uid(e)]||{},a=INFO[e.uni+':'+e.unit]?.admit||{};
-  const f=(k,label,type='text')=>`<label style="display:block">${label}<input data-k="${k}" type="${type}" value="${esc(v[k])}" style="width:100%;padding:6px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px"></label>`;
-  const admit=past?'':`<p class="${!v.got&&a.from&&a.from<=today()?'warn':'mute'}">${L().admit}: ${a.from?dm(a.from):L().unset} – ${a.to?dm(a.to):L().unset}</p><label><input type="checkbox" data-k="got" ${v.got?'checked':''}> ${L().got}</label>`;
-  return `<div data-id="${esc(uid(e))}">${admit}<p class="extra mute">${extra(e,v)}</p><details><summary>${L().mine}</summary>${past?f('merit',L().merit):f('center',L().building)+f('map',L().maplink,'url')+f('mins',L().travelin,'number')}<p class="mute">${L().local}</p></details></div>`;
-}
-function info(e){
-  const x=INFO[e.uni+':'+e.unit];
-  if(!x)return '';
-  const yn=x.calc==null?null:x.calc?L().yes:L().no;
-  const tr=(k,v)=>`<tr><td>${k}</td><td>${v==null?L().na:v}</td></tr>`;
-  return `<details><summary>${L().info}</summary><table>${tr(L().seats,x.seats&&num(x.seats))}${tr(L().apps,x.applicants&&num(x.applicants))}${x.seats&&x.applicants?tr(L().per,num(Math.round(x.applicants/x.seats))):''}${tr(L().calc,yn)}${tr(L().banned,x.banned&&x.banned[lang])}${tr(L().marks,x.marks&&num(x.marks))}${tr(L().q,x.q&&num(x.q))}${tr(L().min,x.min&&num(x.min))}${tr(L().neg,x.neg&&x.neg.toLocaleString(L().loc))}${(x.subjects||[]).map(([b,en,m])=>tr(lang==='bn'?b:en,m.toLocaleString(L().loc))).join('')}</table>${x.subjects?'':`<p class="mute">${L().na}</p>`}<a href="${x.src}" target="_blank" rel="noopener" style="color:var(--pen)">${L().src}</a></details>`;
-}
-function checklist(n){
-  const box=$('#check');box.hidden=!n;
-  if(!n)return;
-  let on=[];try{on=JSON.parse(get('check:'+n.date,'[]'))}catch(e){}
-  box.dataset.date=n.date;box.open=gap(today(),n.date)<=1;
-  box.innerHTML=`<summary>${L().check}: ${day(n,{day:'numeric',month:'long'})}</summary>${L().items.map((t,i)=>`<label><input type="checkbox" value="${i}" ${on.includes(String(i))?'checked':''}>${t}</label>`).join('')}`;
+function draw(){
+  const {up,done}=split(),n=up[0];
+  if(n){
+    const t=Math.max(0,Math.floor((at(n)-Date.now())/1000));
+    const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
+    $('#hero').innerHTML=`<p class="mute">${L().next}</p><h1>${name(n)}, ${unit(n)}</h1><p>${day(n,{weekday:'long',day:'numeric',month:'long'})}, ${time(n)}</p>`+(t?`<div class="clock">${v.map((x,i)=>`<div><span class="num">${num(x)}</span>${L().u[i]}</div>`).join('')}</div>${n.time?'':`<p class="mute">${L().note}</p>`}`:`<h1>${L().today}</h1>`);
+  }else $('#hero').innerHTML=`<h1>${L().none}</h1>`;
+  const k=lang+today()+done.length;
+  if(k!==key){key=k;list()}
 }
 async function saveImage(){
   const up=all.filter(e=>end(e)>Date.now()),c=document.createElement('canvas');
   c.width=1080;c.height=Math.max(1920,420+up.length*230);
   await Promise.all([document.fonts.load('600 40px "Hind Siliguri"','অa'),document.fonts.load('400 40px "Hind Siliguri"','অa')]).catch(()=>{});
   const g=c.getContext('2d'),dark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
-  const [bg,ink,pen,line]=dark?['#0f1526','#eef1fb','#93a8ff','#2c3757']:['#f4f6fb','#14203f','#2747d9','#dbe1ef'];
+  const [bg,ink,pen,line]=dark?['#111214','#f1f0ec','#7fd1b2','#2d3036']:['#f6f5f1','#17181c','#1f5f4a','#e4e2da'];
   const text=(t,x,y,size,color,w=600)=>{g.fillStyle=color;g.font=`${w} ${size}px "Hind Siliguri",sans-serif`;g.fillText(t,x,y,1080-x-60)};
   g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
   text(L().title,70,260,64,ink);
@@ -146,61 +181,25 @@ async function saveImage(){
     const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='routine.png';a.click();
   });
 }
-function results(done){
-  return [...done].reverse().map(e=>{
-    const r=e.result||{},left=r.by?gap(today(),r.by):null;
-    const when=r.by?day({date:r.by},{day:'numeric',month:'long'}):'';
-    const status=r.out?L().out:!r.by?L().tba:left<0?L().late:`${L().by(when)} · ${left?L().in(num(left)):L().now}`;
-    return `<div class="card"><h3>${name(e)}, ${unit(e)}</h3><p class="mute">${L().sat}: ${day(e,{day:'numeric',month:'long'})}</p><p class="left${r.out||left<0?' warn':''}">${status}</p>${[['choiceBy',L().choice],['admitBy',L().enrol]].map(([k,l])=>`<p class="mute">${l}: ${r[k]?dm(r[k]):L().unset}</p>`).join('')}<p class="mute">${L().fee}: ${r.fee?num(r.fee):L().unset}</p>${mine(e,true)}${r.url?`<a href="${r.url}" target="_blank" rel="noopener" style="color:var(--pen)">${L().see}</a>`:''}</div>`;
-  }).join('');
-}
-function rows(exams,past){
-  return [...new Set(exams.map(e=>e.date))].map((d,i,ds)=>{
-    const free=i&&!past?gap(ds[i-1],d)-1:-1;
-    const between=free<0?'':`<p class="gap${free?'':' warn'}">${free?L().gap(num(free)):L().row}</p>`;
-    const same=exams.filter(e=>e.date===d),f=same[0],n=gap(today(),d);
-    const warn=(same.length>1?`<span class="warn">${L().same}</span>`:'');
-    return between+`<section class="row${past?' past':''}"><div class="day"><b>${day(f,{day:'numeric'})}</b><div>${day(f,{month:'long'})}</div><div class="mute">${day(f,{weekday:'long'})}</div></div>
-<div>${past?'':`<p class="left${n<=3?' warn':''}">${n===0?L().now:n===1?L().tom:L().in(num(n))}${warn}</p>`}
-${same.map(e=>`<div class="card"><h3>${name(e)}</h3><p><b>${unit(e)}</b></p><p class="mute">${time(e)}</p>${e.center?`<p class="mute">${L().center}: ${e.center}</p>`:''}${e.note?`<p class="mute">${e.note[lang]}</p>`:''}${past?'':info(e)}${mine(e,past)}</div>`).join('')}</div></section>`;
-  }).join('');
-}
-function draw(){
-  const now=Date.now(),up=all.filter(e=>end(e)>now),done=all.filter(e=>end(e)<=now),n=up[0];
-  if(n){
-    const t=Math.max(0,Math.floor((at(n)-now)/1000));
-    const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
-    $('#hero').innerHTML=`<p>${L().next}</p><h1>${name(n)}, ${unit(n)}</h1><p>${day(n,{weekday:'long',day:'numeric',month:'long'})}, ${time(n)}</p>`+
-    (t?`<div class="clock">${v.map((x,i)=>`<div><span class="num">${num(x)}</span>${L().u[i]}</div>`).join('')}</div>${n.time?'':`<p>${L().note}</p>`}`:`<h1>${L().today}</h1>`);
-  }else $('#hero').innerHTML=`<h1>${L().none}</h1>`;
-  const k=lang+today()+done.length;
-  if(k===key)return;
-  key=k;
-  checklist(n);
-  $('#prog').innerHTML=`<p class="mute">${L().prog(num(done.length),num(all.length))}</p><progress max="${all.length||1}" value="${done.length}"></progress>`;
-  $('#list').innerHTML=(up.length?`<h2>${L().up} (${num(up.length)})</h2>${rows(up)}`:'')+(done.length?`<h2>${L().res} (${num(done.length)})</h2>${results(done)}`:'');
-}
 function prefs(){
-  document.documentElement.lang=lang;
-  document.documentElement.dataset.theme=theme;
-  document.title=L().title;
-  $('#lang').textContent=L().other;
-  $('#img').textContent=L().img;
-  $('#theme').textContent=L().theme[theme];
+  document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.title=L().title;
+  $('#lang').textContent=L().other;$('#theme').textContent=L().theme[theme];$('#img').textContent=L().img;
   key='';draw();
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
 }
-$('#img').onclick=saveImage;
-$('#check').onchange=()=>set('check:'+$('#check').dataset.date,JSON.stringify([...$('#check').querySelectorAll('input:checked')].map(i=>i.value)));
+Object.assign(T.bn,{tab:{up:'রুটিন',res:'রেজাল্ট',check:'চেকলিস্ট'},from:'শুরু',to:'শেষ',comp:'আসন ও প্রতিযোগিতা',rules:'পরীক্ষার নিয়ম',after:'রেজাল্টের পরে',pending:'প্রবেশপত্র নামানো বাকি',empty:'এখানে কিছু নেই'});
+Object.assign(T.en,{tab:{up:'Routine',res:'Results',check:'Checklist'},from:'Starts',to:'Ends',comp:'Seats & competition',rules:'Exam rules',after:'After the result',pending:'Admit card not downloaded',empty:'Nothing here yet'});
+$('.tabs').onclick=ev=>{const t=ev.target.dataset.t;if(t){tab=t;list()}};
+$('#list').addEventListener('toggle',ev=>{const d=ev.target;d.open?opened.add(d.dataset.id):opened.delete(d.dataset.id)},true);
 $('#list').onchange=ev=>{
-  const k=ev.target.dataset.k,box=ev.target.closest('[data-id]');if(!k)return;
-  const m=mineAll(),id=box.dataset.id;
-  m[id]={...m[id],[k]:k==='got'?ev.target.checked:ev.target.value.trim()};
+  const el=ev.target,dated=el.closest('[data-date]');
+  if(dated){set('check:'+dated.dataset.date,JSON.stringify([...dated.querySelectorAll('input:checked')].map(i=>i.value)));return}
+  const k=el.dataset.k,id=el.closest('[data-id]').dataset.id,m=mineAll();
+  m[id]={...m[id],[k]:k==='got'?el.checked:el.value.trim()};
   set('mine',JSON.stringify(m));
-  const e=all.find(x=>uid(x)===id);
-  box.querySelector('.extra').innerHTML=extra(e,m[id]);
-  if(k==='got')box.querySelector('p').className=ev.target.checked?'mute':'warn';
+  if(k==='got'||k==='map')list();
 };
+$('#img').onclick=saveImage;
 $('#lang').onclick=()=>{lang=lang==='bn'?'en':'bn';set('lang',lang);prefs()};
 $('#theme').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];set('theme',theme);prefs()};
 prefs();
