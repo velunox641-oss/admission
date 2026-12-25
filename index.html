@@ -102,10 +102,15 @@ const field=(v,k,label,type='text')=>`<label class="field">${label}<input data-k
 const n2=v=>v==null?null:v.toLocaleString(L().loc);
 const rules=x=>x.rules?`<ul style="padding-left:18px">${x.rules[lang].map(r=>`<li>${r}</li>`).join('')}</ul>`:'';
 const place=v=>[v.center,v.room&&L().room+': '+v.room,v.roll&&L().roll+': '+v.roll].filter(Boolean).map(esc).join(' · ');
+function applyMine(){
+  const m=mineAll();
+  for(const e of all){e.base??=e.time;e.time=m[uid(e)]?.time||e.base}
+  all.sort((a,b)=>at(a)-at(b));key='';
+}
 function upBody(e,v){
   const x=INFO[e.uni+':'+e.unit]||{},a=x.admit||{};
   return sec(L().admit,kv(L().from,dm(a.from))+kv(L().to,a.untilExam?L().examday:dm(a.to))+`<label class="tick"><input type="checkbox" data-k="got" ${v.got?'checked':''}>${L().got}</label>`)
-  +sec(L().center,(e.center?kv(L().center,esc(e.center)):'')+field(v,'center',L().building)+field(v,'room',L().room)+field(v,'roll',L().roll)+field(v,'map',L().maplink,'url')+`<p>${link(v.map,L().map)}</p><p class="mute">${L().local}</p>`)
+  +sec(L().center,(e.center?kv(L().center,esc(e.center)):'')+field(v,'center',L().building)+field(v,'time',L().mytime,'time')+field(v,'room',L().room)+field(v,'roll',L().roll)+field(v,'map',L().maplink,'url')+`<p>${link(v.map,L().map)}</p><p class="mute">${L().local}</p>`)
   +sec(L().info,kv(L().marks,n2(x.marks))+kv(L().q,n2(x.q))+kv(L().min,n2(x.min))+kv(L().neg,n2(x.neg))+(x.subjects||[]).map(([b,en,m])=>kv(lang==='bn'?b:en,n2(m))).join(''))
   +sec(L().comp,kv(L().seats,n2(x.seats))+kv(L().apps,n2(x.applicants))+kv(L().per,x.seats&&x.applicants?num(Math.round(x.applicants/x.seats)):null))
   +sec(L().rules,kv(L().calc,x.calc==null?null:x.calc?L().yes:L().no)+kv(L().banned,x.banned?.[lang])+(e.note?`<p class="mute">${e.note[lang]}</p>`:'')+rules(x))
@@ -194,6 +199,7 @@ Object.assign(T.bn,{room:'রুম',roll:'রোল',examday:'পরীক্�
 Object.assign(T.en,{room:'Room',roll:'Roll',examday:'Until exam day',imp:'Import my details from file',ok:'Details added',bad:'Could not read the file'});
 T.bn.items=['প্রবেশপত্র প্রিন্ট (জাবির জন্য রঙিন)','মূল রেজিস্ট্রেশন কার্ড','সাধারণ বলপেন','প্রবেশপত্রের নির্দেশনা পড়া','সেন্টার ও রুম দেখে রাখা','অ্যালার্ম দেওয়া, সময়মতো ঘুম'];
 T.en.items=['Printed admit card (in colour for JU)','Original registration card','Ordinary ballpoint pen','Read the admit card instructions','Check the building and room','Set an alarm and sleep on time'];
+T.bn.mytime='আমার পরীক্ষার সময়';T.en.mytime='My exam time';
 $('.tabs').onclick=ev=>{const t=ev.target.dataset.t;if(t){tab=t;list()}};
 $('#list').addEventListener('toggle',ev=>{const d=ev.target;d.open?opened.add(d.dataset.id):opened.delete(d.dataset.id)},true);
 $('#list').onchange=ev=>{
@@ -202,19 +208,20 @@ $('#list').onchange=ev=>{
   const k=el.dataset.k,id=el.closest('[data-id]').dataset.id,m=mineAll();
   m[id]={...m[id],[k]:k==='got'?el.checked:el.value.trim()};
   set('mine',JSON.stringify(m));
-  list();
+  applyMine();draw();
 };
 $('#img').onclick=saveImage;
 $('#imp').onchange=async ev=>{
   try{
     const d=JSON.parse(await ev.target.files[0].text()),m=mineAll();
     for(const k in d)m[k]={...m[k],...d[k]};
-    set('mine',JSON.stringify(m));list();alert(L().ok);
+    set('mine',JSON.stringify(m));applyMine();draw();alert(L().ok);
   }catch(x){alert(L().bad)}
   ev.target.value='';
 };
 $('#lang').onclick=()=>{lang=lang==='bn'?'en':'bn';set('lang',lang);prefs()};
 $('#theme').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];set('theme',theme);prefs()};
+applyMine();
 prefs();
 setInterval(draw,1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');

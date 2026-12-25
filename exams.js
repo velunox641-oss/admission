@@ -11,12 +11,12 @@ const DU = "https://admission.eis.du.ac.bd";
 const EXAMS = [
   { uni: "du",  unit: "A", date: "2026-12-12", time: "11:00", result: { by: "2027-01-09", url: DU } },
   { uni: "du",  unit: "B", date: "2026-12-19", time: "11:00", result: { by: "2027-01-19", url: DU } },
-  { uni: "ju",  unit: "E", date: "2027-01-11", time: "15:15" },
-  { uni: "ju",  unit: "B", date: "2027-01-14", time: "13:50" },
+  { uni: "ju",  unit: "E", date: "2027-01-11", time: "" },
+  { uni: "ju",  unit: "B", date: "2027-01-14", time: "" },
   { uni: "jnu", unit: "B", date: "2027-01-15", time: "10:00" },
-  { uni: "ju",  unit: "C (Male)", date: "2027-01-18", time: "09:00" },
+  { uni: "ju",  unit: "C (Male)", date: "2027-01-18", time: "" },
   { uni: "jnu", unit: "D", date: "2027-01-23", time: "10:00" },
-  { uni: "ru",  unit: "A", date: "2027-02-20", time: "11:00",
+  { uni: "ru",  unit: "A", date: "2027-02-20", time: "",
     note: { bn: "দুই শিফট: সকাল ১১টা বা দুপুর ২টা। প্রবেশপত্রে নিজেরটা দেখে নিন।", en: "Two shifts: 11 AM or 2 PM. Check yours on the admit card." } },
 ];
 
